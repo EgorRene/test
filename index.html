@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Telegram WebApp</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <h1>TRANSFERBIZ</h1>
+    <div id="info"></div>
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webapp = window.Telegram.WebApp;
+            webapp.expand();
+            const user = webapp.initDataUnsafe.user;
+            if (user) {
+                document.getElementById('info').innerHTML = `
+                    <p>✅ Ты в Telegram!</p>
+                    <p>Твой ID: ${user.id}</p>
+                    <p>Твой ник: ${user.username || user.first_name}</p>
+                    <p>Ты админ? ${["5067540483", "1029504728", "755462453"].includes(String(user.id)) ? "ДА" : "НЕТ"}</p>
+                `;
+            } else {
+                document.getElementById('info').innerHTML = '<p>❌ Не удалось получить данные пользователя</p>';
+            }
+        } else {
+            document.getElementById('info').innerHTML = '<p>❌ Открой этот сайт через Telegram по ссылке t.me/transferbiz_chat_bot/transferbiz</p>';
+        }
+    </script>
+</body>
+</html>
